@@ -11,7 +11,8 @@
     "budo": "budo web/page.js:bundle.js --live -- -i STATE --full-paths",
     "budo:1": "budo web/example1/page.js:bundle.js --live -- -i STATE -i localdb --full-paths",
     "budo:2": "budo web/example2/page.js:bundle.js --live -- -i STATE --full-paths",
-    "budo:3": "budo web/example3/page.js:bundle.js --live -- -i STATE --full-paths"
+    "budo:3": "budo web/example3/page.js:bundle.js --live -- -i STATE --full-paths",
+    "test:vault": "bare lib/node_modules/automap/automap.test.js && bare lib/node_modules/auditcore/auditcore.test.js && bare lib/node_modules/vault-base/vault-base.test.js"
   },
   "bin": {
     "ds": "bin/cli.js"
@@ -27,8 +28,34 @@
     "url": "https://github.com/playproject-io/datashell/issues"
   },
   "homepage": "https://github.com/playproject-io/datashell#readme",
+  "dependencies": {
+    "@hyperswarm/dht-relay": "github:serapath/hyperdht-relay#763ba85c6ccb204257d2ee079b15f9def12e2dd3",
+    "autobase": "^7.28.2",
+    "b4a": "^1.6.7",
+    "bare-fs": "^4.8.4",
+    "bare-os": "^3.9.3",
+    "bare-path": "^3.0.0",
+    "bip39-mnemonic": "^2.4.0",
+    "blind-pairing": "^2.3.1",
+    "compact-encoding": "^2.19.2",
+    "corestore": "^7.15.0",
+    "hyper-webrtc": "^1.0.0",
+    "hyperbee": "^2.27.3",
+    "hyperblobs": "^2.13.0",
+    "hypercore": "^11.40.3",
+    "hypercore-crypto": "^3.6.1",
+    "hyperdrive": "^13.3.4",
+    "hyperswarm": "^4.8.4",
+    "protomux": "^3.13.0",
+    "sodium-universal": "github:serapath/sodium-crypto#b0de879f4df65b58d314646e9e8e7354dda25e77",
+    "streamx": "^2.28.1"
+  },
   "devDependencies": {
     "budo": "^11.8.4",
     "http-server": "^14.1.1"
+  },
+  "overrides": {
+    "mirror-drive": "1.10.0",
+    "sodium-universal": "$sodium-universal"
   }
 }
