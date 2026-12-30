@@ -96,7 +96,7 @@ function fallback_module () {
     }
   }
 
-  function override_app ([app]) {
+  function override_app (args, tools, [app]) {
     const data = app()
     return data
   }
