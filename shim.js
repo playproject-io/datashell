@@ -624,9 +624,9 @@ async function renderer () {
 //        const USE_LOCAL = true
 //        const dev = 'http://localhost:9999/lib/node_modules/'
 
-        const state_url = new URL(USE_LOCAL ? dev + 'STATE.js' : prefix + pack['STATE'])
-        const localdb_url = new URL(USE_LOCAL ? dev + 'localdb.js' : prefix + pack['localdb'])
-        const io_url = new URL(USE_LOCAL ? dev + 'io.js' : prefix + pack['io'])
+        const state_url = new URL(USE_LOCAL ? dev + 'STATE/STATE.js' : prefix + pack['STATE'])
+        const localdb_url = new URL(USE_LOCAL ? dev + 'localdb/localdb.js' : prefix + pack['localdb'])
+        const io_url = new URL(USE_LOCAL ? dev + 'io/io.js' : prefix + pack['io'])
 // @TODO: make iframe based cors compatible temporary `STATE` module fetch possible!
 // @TODO: think about whether that makes sense in the long run too or not!
 ///////////////////////////////////////////////////////////////////////////////
