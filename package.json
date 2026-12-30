@@ -2,6 +2,7 @@
   "name": "datashell",
   "version": "0.0.3-pre-alpha",
   "description": "DatAShell command line tool",
+  "main": "lib/datashell.js",
   "directories": {
     "lib": "lib"
   },
@@ -11,10 +12,12 @@
     "budo": "budo web/page.js:bundle.js --live -- -i STATE --full-paths",
     "budo:1": "budo web/example1/page.js:bundle.js --live -- -i STATE -i localdb --full-paths",
     "budo:2": "budo web/example2/page.js:bundle.js --live -- -i STATE --full-paths",
-    "budo:3": "budo web/example3/page.js:bundle.js --live -- -i STATE --full-paths"
+    "budo:3": "budo web/example3/page.js:bundle.js --live -- -i STATE --full-paths",
+    "docs": "bare bin/docs.js"
   },
   "bin": {
-    "ds": "bin/cli.js"
+    "ds": "bin/bin.js",
+    "cli": "bin/bin.js"
   },
   "repository": {
     "type": "git",
@@ -27,8 +30,38 @@
     "url": "https://github.com/playproject-io/datashell/issues"
   },
   "homepage": "https://github.com/playproject-io/datashell#readme",
+  "dependencies": {
+    "acorn": "8.18.0",
+    "acorn-walk": "8.3.5",
+    "b4a": "1.8.1",
+    "bare-console": "6.2.0",
+    "bare-crypto": "1.15.3",
+    "bare-daemon": "1.2.4",
+    "bare-fs": "4.8.1",
+    "bare-module": "7.0.1",
+    "bare-os": "3.9.3",
+    "bare-path": "3.1.2",
+    "bare-pipe": "4.3.1",
+    "bare-process": "4.5.1",
+    "bare-runtime": "1.40.0",
+    "bare-subprocess": "6.1.0",
+    "bare-url": "2.5.4",
+    "compact-encoding": "3.4.0",
+    "corestore": "6.18.4",
+    "framed-stream": "1.0.1",
+    "hypercore-id-encoding": "1.3.0",
+    "hyperdrive": "11.13.4",
+    "localdrive": "2.2.1",
+    "mirror-drive": "1.10.0",
+    "stream-composer": "1.0.2"
+  },
   "devDependencies": {
+    "bare-ws": "3.1.0",
+    "brittle": "4.2.0",
     "budo": "^11.8.4",
     "http-server": "^14.1.1"
+  },
+  "overrides": {
+    "sodium-universal": "5.0.1"
   }
 }
