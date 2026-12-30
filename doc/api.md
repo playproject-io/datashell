@@ -55,20 +55,25 @@ const subs = await sdb.watch(onbatch)
 **Parameters:**
 - `onbatch` (function): Callback for handling state changes
   ```js
-  async function onbatch(batch) {
-    for (const { type, paths } of batch) {
-      const data = await Promise.all(
-        paths.map(path => sdb.drive.get(path).then(file => file.raw))
-      )
-      on[type] && on[type](data)
+  const on = { style: inject, lang: fill } // one handler per dataset type
+  async function onbatch (batch) {
+    for (const { type, data } of batch) {
+      const [dataset_type] = data.split('/')
+      if (type === 'put') on[dataset_type]?.(await sdb.drive.get(data))
     }
   }
   ```
 
 **onbatch Parameters:**
-- `batch` (array): Array of change objects
-  - `type` (string): Dataset type (matches fallback drive keys)
-  - `paths` (array): Array of changed file paths
+- `batch` (array): one `{ type, data }` item per changed file
+  - `type` (string): `'put'` (the file is new or changed) or `'del'` (the file is removed)
+  - `data` (string): the file's path, always `dataset_type/file_name`, e.g. `'style/theme.css'`
+  - the item has no file content (a file can be big). Call `sdb.drive.get(data)` if you need it
+
+**When onbatch runs:**
+- first time: inside `sdb.watch(onbatch)`, with a `put` for every file the component has
+- after that: on the next tick after a `drive.put`. All `drive.put`s from the same tick come in one batch: 3 `put`s in a row = 1 call with 3 items
+- a file written twice in the same tick is in the batch only once
 
 **Returns:**
 - `subs` (array): Array of submodule instance objects
